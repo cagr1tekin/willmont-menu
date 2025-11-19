@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="favicon.png">
+
+<title>Willmont Hotel Menü</title>
+
+<!-- Google Fonts: Cinzel -->
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+.header-section {
+    position: relative;
+    padding: 40px 20px;
+    border-radius: 16px;
+    background: #2B2B2B; /* dark bölge */
+    overflow: hidden;    /* watermark dışarı taşmasın */
+}
+
+/* Watermark */
+.header-section::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 340px;
+    height: 340px;
+    transform: translate(-50%, -50%);
+    background-image: url('favicon.png'); /* senin logo */
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.5;       /* SİLİK SEVİYESİ */
+    filter: blur(0.5px);   /* yumuşak görünüm */
+    pointer-events: none; /* tıklamayı engellemez */
+}
+
+    :root {
+        --gold: #D6A856;
+        --text: #E6E6E6;
+        --subtext: #CFCFCF;
+        --dark: #2B2B2B;      /* koyu gri ana arkaplan */
+        --card: #373737;      /* kart arka planı */
+        --line: #A8925A33;    /* gold geçişli ince çizgi */
+    }
+
+    body {
+        font-family: 'Cinzel', serif;
+        background: var(--dark);
+        color: var(--text);
+        padding: 20px;
+        max-width: 600px;
+        margin: auto;
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 40px;
+        color: var(--gold);
+    }
+
+    /* Açıklama */
+    .intro {
+        text-align: center;
+        font-size: 17px;
+        line-height: 1.6;
+        margin-bottom: 35px;
+        color: var(--subtext);
+        opacity: 0.9;
+    }
+
+    /* KATEGORİ */
+    .category {
+        text-align: center;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        padding: 22px 0;
+        color: var(--text);
+        position: relative;
+        cursor: pointer;
+    }
+
+    /* Sol ve sağ çizgi */
+    .category:before,
+    .category:after {
+        content: "";
+        position: absolute;
+        top: 52%;
+        width: 26%;
+        height: 1px;
+        background: var(--line);
+    }
+
+    .category:before { left: 0; }
+    .category:after  { right: 0; }
+
+    .arrow {
+        color: var(--gold);
+        margin-left: 10px;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    /* PANEL */
+    .panel {
+        display: none;
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+
+    /* PREMIUM DARK MODE KARTLAR */
+    .card {
+        width: 90%;
+        background: var(--card);
+        border-radius: 16px;
+        padding: 20px 5%;
+        margin: 14px 0;
+        border: 1px solid #4a4a4a;
+        box-shadow: 0px 3px 10px rgba(0,0,0,0.25);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .card-name {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text);
+    }
+
+    .card-price {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--gold);
+    }
+
+    /* Alt başlıklar (Göbek Rakısı vb.) */
+    .sub {
+        font-size: 18px;
+        font-weight: 700;
+        margin-top: 26px;
+        margin-bottom: 8px;
+        color: var(--gold);
+        letter-spacing: 1px;
+    }
+
+    /* Gizli paneller */
+    .panel {
+        display: none;
+        padding: 0 20px 20px 20px;
+    }
+
+</style>
+</head>
+
+<body>
+    <h1>WILLMONT HOTEL<br>ALKOL MENÜ</h1>
+<div class="header-section">
+
+
+    <div class="intro">
+        Özenle seçilmiş içeceklerimizle Willmont Hotel’in özel bar deneyimini keşfedin.
+        Tüm ürünlerimiz titizlikle seçilir, profesyonel sunumla hazırlanır ve misafirlerimize
+        benzersiz bir lezzet yolculuğu sunar.
+    </div>
+</div>
+
+
+
+
+<!-- BİRALAR -->
+<div class="category" onclick="togglePanel(this)"> BİRALAR <span class="arrow">▼</span></div>
+<div class="panel">
+
+    <div class="card">
+        <div class="card-name">Tuborg</div>
+        <div class="card-price">280 TL</div>
+    </div>
+
+    <div class="card">
+        <div class="card-name">Carlsberg</div>
+        <div class="card-price">300 TL</div>
+    </div>
+
+    <div class="card">
+        <div class="card-name">Efes Malt</div>
+        <div class="card-price">270 TL</div>
+    </div>
+
+    <div class="card">
+        <div class="card-name">Miller</div>
+        <div class="card-price">320 TL</div>
+    </div>
+
+</div>
+
+<!-- RAKILAR -->
+<div class="category" onclick="togglePanel(this)"> RAKILAR <span class="arrow">▼</span></div>
+<div class="panel">
+
+    <div class="sub">Göbek Rakısı</div>
+
+    <div class="card"><div class="card-name">Tek</div><div class="card-price">390 TL</div></div>
+    <div class="card"><div class="card-name">Double</div><div class="card-price">490 TL</div></div>
+    <div class="card"><div class="card-name">35 cl</div><div class="card-price">1900 TL</div></div>
+    <div class="card"><div class="card-name">70 cl</div><div class="card-price">3300 TL</div></div>
+    <div class="card"><div class="card-name">100 cl</div><div class="card-price">4200 TL</div></div>
+
+    <div class="sub">Tekirdağ Altın Seri</div>
+
+    <div class="card"><div class="card-name">Tek</div><div class="card-price">360 TL</div></div>
+    <div class="card"><div class="card-name">Double</div><div class="card-price">460 TL</div></div>
+    <div class="card"><div class="card-name">35 cl</div><div class="card-price">1600 TL</div></div>
+    <div class="card"><div class="card-name">70 cl</div><div class="card-price">2700 TL</div></div>
+    <div class="card"><div class="card-name">100 cl</div><div class="card-price">3450 TL</div></div>
+
+</div>
+<!-- VİSKİLER -->
+<div class="category" onclick="togglePanel(this)"> VİSKİLER <span class="arrow">▼</span></div>
+<div class="panel">
+
+    <div class="sub">Chivas</div>
+    <div class="card"><div class="card-name">Tek</div><div class="card-price">420 TL</div></div>
+    <div class="card"><div class="card-name">Double</div><div class="card-price">600 TL</div></div>
+    <div class="card"><div class="card-name">35 cl</div><div class="card-price">2400 TL</div></div>
+    <div class="card"><div class="card-name">70 cl</div><div class="card-price">4000 TL</div></div>
+    <div class="card"><div class="card-name">100 cl</div><div class="card-price">5600 TL</div></div>
+
+    <div class="sub">Black Label</div>
+    <div class="card"><div class="card-name">Tek</div><div class="card-price">390 TL</div></div>
+    <div class="card"><div class="card-name">Double</div><div class="card-price">550 TL</div></div>
+    <div class="card"><div class="card-name">35 cl</div><div class="card-price">2300 TL</div></div>
+    <div class="card"><div class="card-name">70 cl</div><div class="card-price">3800 TL</div></div>
+    <div class="card"><div class="card-name">100 cl</div><div class="card-price">5300 TL</div></div>
+
+</div>
+<!-- VOTKA -->
+<div class="category" onclick="togglePanel(this)"> VOTKALAR <span class="arrow">▼</span></div>
+<div class="panel">
+
+    <div class="sub">Smirnoff</div>
+    <div class="card"><div class="card-name">Tek</div><div class="card-price">350 TL</div></div>
+    <div class="card"><div class="card-name">Double</div><div class="card-price">480 TL</div></div>
+    <div class="card"><div class="card-name">35 cl</div><div class="card-price">1700 TL</div></div>
+    <div class="card"><div class="card-name">70 cl</div><div class="card-price">2900 TL</div></div>
+    <div class="card"><div class="card-name">100 cl</div><div class="card-price">4200 TL</div></div>
+
+    <div class="sub">Gilbeys</div>
+    <div class="card"><div class="card-name">Tek</div><div class="card-price">320 TL</div></div>
+    <div class="card"><div class="card-name">Double</div><div class="card-price">450 TL</div></div>
+    <div class="card"><div class="card-name">35 cl</div><div class="card-price">1600 TL</div></div>
+    <div class="card"><div class="card-name">70 cl</div><div class="card-price">2650 TL</div></div>
+    <div class="card"><div class="card-name">100 cl</div><div class="card-price">3700 TL</div></div>
+
+</div>
+<!-- CİN -->
+<div class="category" onclick="togglePanel(this)"> CİNLER <span class="arrow">▼</span></div>
+<div class="panel">
+
+    <div class="sub">Gordons</div>
+    <div class="card"><div class="card-name">Tek</div><div class="card-price">350 TL</div></div>
+    <div class="card"><div class="card-name">Double</div><div class="card-price">480 TL</div></div>
+    <div class="card"><div class="card-name">35 cl</div><div class="card-price">1750 TL</div></div>
+    <div class="card"><div class="card-name">70 cl</div><div class="card-price">2850 TL</div></div>
+    <div class="card"><div class="card-name">100 cl</div><div class="card-price">4100 TL</div></div>
+
+    <div class="sub">Gilbeys</div>
+    <div class="card"><div class="card-name">Tek</div><div class="card-price">320 TL</div></div>
+    <div class="card"><div class="card-name">Double</div><div class="card-price">450 TL</div></div>
+    <div class="card"><div class="card-name">35 cl</div><div class="card-price">1600 TL</div></div>
+    <div class="card"><div class="card-name">70 cl</div><div class="card-price">2650 TL</div></div>
+    <div class="card"><div class="card-name">100 cl</div><div class="card-price">3700 TL</div></div>
+
+</div>
+<!-- ŞARAPLAR -->
+<div class="category" onclick="togglePanel(this)"> ŞARAPLAR <span class="arrow">▼</span></div>
+<div class="panel">
+
+    <div class="sub">Buzbağı</div>
+    <div class="card"><div class="card-name">Kadeh</div><div class="card-price">400 TL</div></div>
+    <div class="card"><div class="card-name">Şişe</div><div class="card-price">1700 TL</div></div>
+
+    <div class="sub">Angora</div>
+    <div class="card"><div class="card-name">Kadeh</div><div class="card-price">400 TL</div></div>
+    <div class="card"><div class="card-name">Şişe</div><div class="card-price">1700 TL</div></div>
+
+    <div class="sub">Bacchus</div>
+    <div class="card"><div class="card-name">Kadeh</div><div class="card-price">350 TL</div></div>
+    <div class="card"><div class="card-name">Şişe</div><div class="card-price">1500 TL</div></div>
+
+</div>
+<div class="category" style="cursor:default; margin-top:40px;"> İLETİŞİM</div>
+
+<div class="panel" style="display:block; text-align:center; margin-bottom:60px;">
+    <div class="card" style="text-align:center; justify-content:center;">
+        <div class="card-name">Burak Yıldız - 0530 566 40 00</div>
+    </div>
+    <!-- <div class="card" style="text-align:center; justify-content:center;">
+        <div class="card-name"> +90 530 566 40 00</div>
+    </div> -->
+</div>
+
+<script>
+function togglePanel(el) {
+    const panel = el.nextElementSibling;
+    const arrow = el.querySelector('.arrow');
+
+    if (panel.style.display === "block") {
+        panel.style.display = "none";
+        arrow.style.transform = "rotate(0deg)";
+    } else {
+        panel.style.display = "block";
+        arrow.style.transform = "rotate(180deg)";
+    }
+}
+</script>
+
+</body>
+</html>
